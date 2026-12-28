@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Convite para treinar no GymVolve</title>
+<meta property="og:title" content="Bora treinar junto no GymVolve?">
+<meta property="og:description" content="Toque para aceitar o convite.">
+<meta property="og:image" content="https://gymvolve.github.io/icone.png">
+<link rel="icon" href="/icone.png">
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:light-dark(#f4f6f9,#0f1113);color:light-dark(#1c2533,#eceef0);font:17px/1.5 system-ui,sans-serif}
+main{box-sizing:border-box;width:100%;max-width:420px;padding:32px 20px;text-align:center}
+img{border-radius:22px}
+h1{font-size:26px;line-height:1.2;margin:20px 0 8px}
+p{margin:0 0 16px}
+.mut{color:light-dark(#5b6676,#a3aab2);font-size:15px}
+.bt{display:block;padding:15px;margin:12px 0;border-radius:14px;font-weight:700;text-decoration:none;background:#d3301f;color:#fff}
+.bt.alt{background:none;color:inherit;border:2px solid light-dark(#cbd5e1,#3e454d)}
+code{font:700 20px ui-monospace,monospace;letter-spacing:1px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<img src="/icone.png" width="96" height="96" alt="">
+<h1 data-en="A friend wants to train with you">Um amigo quer treinar com você</h1>
+<div id="tem" hidden>
+<div id="android">
+<p data-en="Accept the invite in the GymVolve app.">Aceite o convite no app GymVolve.</p>
+<a class="bt" id="abrir" href="#" data-en="Accept in the app">Aceitar no app</a>
+<a class="bt alt" id="loja" href="#" data-en="Get it on the Play Store">Baixar na Play Store</a>
+<p class="mut" data-en="Don't have it yet? Install it, open it, and the invite shows up by itself.">Ainda não tem? Instale e abra: o convite aparece sozinho.</p>
+</div>
+<p id="outro" hidden data-en="GymVolve is only for Android phones. Open this link on one.">O GymVolve é só para celular Android. Abra este link em um.</p>
+<p class="mut"><span data-en="Invite code:">Código do convite:</span><br><code id="cod"></code></p>
+</div>
+<p id="sem" data-en="This link is incomplete. Ask your friend for another one.">Este link está incompleto. Peça outro ao seu amigo.</p>
+</main>
+<script>
+(function () {
+  var en = !/^pt/i.test(navigator.language || 'pt');
+  if (en) {
+    document.documentElement.lang = 'en';
+    document.title = 'Invite to train on GymVolve';
+    document.querySelectorAll('[data-en]').forEach(function (e) { e.textContent = e.dataset.en; });
+  }
+  var c = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[\s-]/g, '');
+  if (!/^[2-9A-HJ-NP-Z]{8}$/.test(c)) return;
+  var $ = function (i) { return document.getElementById(i); };
+  // A Play Store guarda "convite=CODIGO" e entrega ao app na primeira vez que ele abre
+  var loja = 'https://play.google.com/store/apps/details?id=app.gymvolve&referrer=' + encodeURIComponent('convite=' + c);
+  $('loja').href = loja;
+  // Abre o app; sem ele, o Chrome vai para a Play Store
+  $('abrir').href = 'intent://convite?c=' + c + '#Intent;scheme=gymvolve;package=app.gymvolve;S.browser_fallback_url=' + encodeURIComponent(loja) + ';end';
+  $('cod').textContent = c.slice(0, 4) + '-' + c.slice(4);
+  $('sem').hidden = true;
+  $('tem').hidden = false;
+  if (!/android/i.test(navigator.userAgent)) { $('android').hidden = true; $('outro').hidden = false; }
+})();
+</script>
+</body>
+</html>
