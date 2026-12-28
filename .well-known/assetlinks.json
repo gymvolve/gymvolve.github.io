@@ -1,0 +1,24 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.gymvolve",
+      "sha256_cert_fingerprints": [
+        "85:3C:9F:6B:C8:95:C2:8B:54:ED:1D:1D:84:D3:41:74:4F:AE:D2:D4:C7:21:67:84:09:69:4E:8A:0A:51:4C:4F",
+        "F7:D0:DC:DE:8B:AB:21:B5:C5:77:4E:07:98:07:B3:A7:60:40:74:9A:81:A3:83:E4:A3:69:0B:50:AD:E5:21:9F",
+        "8D:B0:B3:B9:66:8E:D9:AE:E1:AC:3E:3E:B2:00:DA:F8:49:7A:66:D0:9D:A5:E3:13:5B:CD:4C:99:37:2C:21:84"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.meutreino.pessoal",
+      "sha256_cert_fingerprints": [
+        "DC:BE:61:31:BD:66:B8:BC:E2:71:52:09:7B:62:90:94:A6:1F:02:D5:F5:7E:9C:C3:B0:62:CD:32:F1:69:A5:72"
+      ]
+    }
+  }
+]
