@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Convite do seu personal no GymVolve</title>
+<meta property="og:title" content="Seu personal te chamou no GymVolve">
+<meta property="og:description" content="Toque para aceitar e receber sua ficha.">
+<meta property="og:image" content="https://gymvolve.github.io/icone.png">
+<link rel="icon" href="/icone.png">
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:light-dark(#f4f6f9,#0f1113);color:light-dark(#1c2533,#eceef0);font:17px/1.5 system-ui,sans-serif}
+main{box-sizing:border-box;width:100%;max-width:420px;padding:32px 20px;text-align:center}
+img{border-radius:22px}
+h1{font-size:26px;line-height:1.2;margin:20px 0 8px}
+p{margin:0 0 16px}
+.mut{color:light-dark(#5b6676,#a3aab2);font-size:15px}
+.bt{display:block;padding:15px;margin:12px 0;border-radius:14px;font-weight:700;text-decoration:none;background:#d3301f;color:#fff}
+.bt{box-sizing:border-box;width:100%;font:inherit;font-weight:700;cursor:pointer}
+.av,.cx{padding:14px 16px;margin:16px 0;border-radius:14px;background:light-dark(#fff,#15181b)}
+.av{border:2px solid #d3301f}
+.av p,.cx p{margin:0 0 8px}
+.av p:last-child{margin:0}
+.cx .bt{margin:12px 0 0;padding:11px}
+.bt.alt{background:none;color:inherit;border:2px solid light-dark(#cbd5e1,#3e454d)}
+code{font:700 20px ui-monospace,monospace;letter-spacing:1px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<img src="/icone.png" width="96" height="96" alt="">
+<h1 data-en="Your trainer invited you">Seu personal te mandou um convite</h1>
+<div id="tem" hidden>
+<div id="android">
+<p id="ola" data-en="Accept it in the GymVolve app. If your plan is ready, it comes along.">Aceite no app GymVolve. Se a sua ficha já estiver pronta, ela vem junto.</p>
+<div id="falhou" class="av" hidden>
+<p><b data-en="The app didn't take the invite.">O app não recebeu o convite.</b></p>
+<p data-en="If you already have GymVolve, it needs an update. You can accept now with the code below, or update it and tap the invite link again.">Se você já tem o GymVolve, ele está desatualizado. Aceite agora com o código abaixo, ou atualize e toque no link do convite de novo.</p>
+</div>
+<a class="bt" id="abrir" href="#" data-en="Accept in the app">Aceitar no app</a>
+<a class="bt alt" id="loja" href="#" data-en="Get or update it on the Play Store">Baixar ou atualizar na Play Store</a>
+<p class="mut" data-en="Don't have it yet? Install it, open it, and the invite shows up by itself.">Ainda não tem? Instale e abra: o convite aparece sozinho.</p>
+</div>
+<p id="outro" hidden data-en="GymVolve is only for Android phones. Open this link on one.">O GymVolve é só para celular Android. Abra este link em um.</p>
+<div class="cx">
+<p class="mut" data-en="Or use the code: on the first screen, tap “I have an invite code”. If you already use the app, tap the face at the top, then My trainer:">Ou use o código: na primeira tela do app, toque em “Tenho um código de convite”. Se você já usa o app, toque no rosto no alto da tela e em Meu personal:</p>
+<code id="cod"></code>
+<button class="bt alt" id="copia" type="button" data-en="Copy code">Copiar código</button>
+</div>
+</div>
+<p id="sem" data-en="This link is incomplete. Ask your trainer for another one.">Este link está incompleto. Peça outro ao seu personal.</p>
+</main>
+<script>
+(function () {
+  var en = !/^pt/i.test(navigator.language || 'pt');
+  if (en) {
+    document.documentElement.lang = 'en';
+    document.title = 'Your trainer invited you to GymVolve';
+    document.querySelectorAll('[data-en]').forEach(function (e) { e.textContent = e.dataset.en; });
+  }
+  var c = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[\s-]/g, '');
+  if (!/^[2-9A-HJ-NP-Z]{8}$/.test(c)) return;
+  var $ = function (i) { return document.getElementById(i); };
+  // A Play Store guarda "personal=CODIGO" e entrega ao app na primeira vez que ele abre
+  var loja = 'https://play.google.com/store/apps/details?id=app.gymvolve&referrer=' + encodeURIComponent('personal=' + c);
+  $('loja').href = loja;
+  // Abre o app. Sem ele, ou com uma versão que ainda não conhece o link (até a 2.7), o Chrome volta para cá com nao=1: ir direto
+  // à Play Store perderia o convite, porque o botão Abrir de lá não leva o código para quem já tem o app
+  var volta = location.origin + location.pathname + '?c=' + c + '&nao=1';
+  $('abrir').href = 'intent://personal?c=' + c + '#Intent;scheme=gymvolve;package=app.gymvolve;S.browser_fallback_url=' + encodeURIComponent(volta) + ';end';
+  if (/[?&]nao=1/.test(location.search)) { $('falhou').hidden = false; $('ola').hidden = true; $('abrir').hidden = true; }
+  $('copia').onclick = function () {
+    var b = this;
+    navigator.clipboard.writeText($('cod').textContent).then(function () { b.textContent = en ? 'Copied' : 'Copiado'; }, function () {});
+  };
+  $('cod').textContent = c.slice(0, 4) + '-' + c.slice(4);
+  $('sem').hidden = true;
+  $('tem').hidden = false;
+  if (!/android/i.test(navigator.userAgent)) { $('android').hidden = true; $('outro').hidden = false; }
+})();
+</script>
+</body>
+</html>
